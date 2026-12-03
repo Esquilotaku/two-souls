@@ -204,7 +204,7 @@ tl();setInterval(tl,60000);
 
 const B=[
 ["Gancho","0:00–0:45","Na fila ou no portão: \"Saí quarta à noite, cheguei 7h, abre meio-dia. Primeiro Marvel Day da história e eu sou do anime. Vou mostrar TUDO de anime e no final conto se o RDJ apareceu.\" Depois cortes do castelo, da katana e do Luffy."],
-["A fila","0:45–4:00","Entrevistas de 15 s com permissão: \"Anime ou Marvel?\" / \"O RDJ vem?\". Deixe uma pergunta para responder no final."],
+["A fila","0:45–4:00","Só câmera traseira: a fila de ponta a ponta, a placa do São Paulo Expo, sua credencial. A narração você grava depois."],
 ["Entrada e visão geral","4:00–6:00","Plano geral do pavilhão, mapa na mão, conte o plano do dia."],
 ["Marvel Day visto por um otaku","o Thunder lotou","Mostre a fila gigante do Thunder (\"lotou desde cedo\" já é história), as lojas Marvel e a fachada da Arena. Sua opinião sincera."],
 ["Games e \"mostrando tudo\"","Capcom, Red Bull, Nintendo","Demos na tela, Hogwarts de 1.000 m², Prime Video, Batman e Senhor dos Anéis no caminho."],
@@ -213,7 +213,7 @@ const B=[
 ["Mangá: Banzai JBC","Universe 17h","O painel ou a fila, e o que foi anunciado."],
 ["Cosplay","Universe 18h","Cosplays de anime com permissão e a eliminatória."],
 ["Miura JAM","Universe 19h","Trechos curtos, se for permitido."],
-["A resposta do RDJ","fim do vídeo","Só o que você viu ou leu em fonte oficial. Responda a pergunta que deixou na fila."],
+["A resposta do RDJ","fim do vídeo","Só o que você viu ou leu em fonte oficial."],
 ["Fechamento","últimos 2 min","Sacola de brindes, quanto gastou, melhor e pior coisa, vale ir no Marvel Day sendo de anime?"]];
 let st={};try{st=JSON.parse(localStorage.getItem("ccxp-b")||"{}")}catch(e){}
 function rb(){const el=document.getElementById("blocks");el.innerHTML=B.map((b,i)=>`<label class="blk${st[i]?" ok":""}"><input type="checkbox" data-i="${i}"${st[i]?" checked":""}><div><span class="t">${b[1]}</span><b>${b[0]}</b><p>${b[2]}</p></div></label>`).join("");
