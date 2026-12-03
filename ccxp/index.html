@@ -24,6 +24,8 @@ nav a{flex:none;color:var(--ink);text-decoration:none;font-weight:600;font-size:
 .now small{font-size:14px;opacity:.9}.now .next{margin-top:8px;font-size:14px;border-top:1px solid #ffffff55;padding-top:8px}
 .map{background:#101c3d;border:1px solid var(--line);border-radius:18px;padding:6px;margin-top:6px}
 .map svg{width:100%;height:auto;display:block}
+.mapbox{overflow:auto;max-height:78vh;-webkit-overflow-scrolling:touch}#mapin{width:100%}
+.zoom{display:flex;gap:6px;margin:8px 0}.zoom button{flex:1;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 14px Overpass,sans-serif}
 .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute);margin-top:8px}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
 ol.tl{list-style:none;padding:0;margin:0}
@@ -55,62 +57,147 @@ footer{color:var(--mute);font-size:13px;text-align:center;padding:30px 16px 50px
 </section>
 
 <section class="band" id="mapa">
-<h2>A rota no pavilhão</h2>
-<p class="sub">Esquema fora de escala, desenhado a partir do mapa oficial. Use para se orientar e confira os números nas placas.</p>
-<div class="map"><svg viewBox="0 0 400 560" role="img" aria-label="Mapa esquemático do pavilhão com a rota do dia">
-<defs><linearGradient id="fl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c2b5c"/><stop offset="1" stop-color="#14204a"/></linearGradient>
-<filter id="sh"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#000" flood-opacity=".45"/></filter></defs>
-<rect x="14" y="40" width="372" height="455" rx="18" fill="url(#fl)" stroke="#3a4c8a" stroke-width="2"/>
-<!-- ruas com letra (verticais) -->
-<g stroke="#2b3a6e" stroke-width="1.5">
-<line x1="60" y1="70" x2="60" y2="470"/><line x1="110" y1="70" x2="110" y2="470"/><line x1="160" y1="70" x2="160" y2="470"/><line x1="210" y1="70" x2="210" y2="470"/><line x1="255" y1="70" x2="255" y2="470"/><line x1="300" y1="70" x2="300" y2="470"/></g>
-<g fill="#6f7fb8" font-size="10" font-weight="700" text-anchor="middle"><text x="60" y="66">O</text><text x="160" y="66">L</text><text x="255" y="66">F</text><text x="300" y="66">D/E</text></g>
-<!-- Rua 4 (comida) e Rua 1 (entrada) -->
-<rect x="24" y="74" width="352" height="18" rx="6" fill="#26346a"/><text x="200" y="87" fill="#c7d0f2" font-size="11" font-weight="700" text-anchor="middle">RUA 4 · fundo · praça de alimentação</text>
-<rect x="24" y="436" width="352" height="18" rx="6" fill="#26346a"/><text x="200" y="449" fill="#c7d0f2" font-size="11" font-weight="700" text-anchor="middle">RUA 1 · perto da entrada</text>
-<!-- Epic Street -->
-<rect x="24" y="262" width="352" height="26" rx="8" fill="#ffd23f" opacity=".9"/><text x="150" y="280" fill="#0d1630" font-size="13" font-weight="800" text-anchor="middle">EPIC STREET</text>
-<!-- lado esquerdo: castelo -->
-<g filter="url(#sh)"><rect x="26" y="104" width="128" height="140" rx="12" fill="#1d5c88"/>
-<path d="M36 128 v-14 h10 v6 h10 v-6 h10 v14z M124 128 v-14 h10 v6 h10 v-6 h10 v14z" fill="#3ec6ff"/></g>
-<text x="90" y="150" fill="#fff" font-size="13" font-weight="800" text-anchor="middle">CASTELO</text>
-<text x="90" y="170" fill="#bfefff" font-size="11" text-anchor="middle">Palco Universe (13)</text>
-<text x="90" y="186" fill="#bfefff" font-size="11" text-anchor="middle">Palco Magic (12)</text>
-<text x="90" y="202" fill="#bfefff" font-size="11" text-anchor="middle">Palco Omni</text>
-<g filter="url(#sh)"><rect x="26" y="306" width="116" height="62" rx="12" fill="#1d5c88"/></g>
-<text x="84" y="332" fill="#fff" font-size="12.5" font-weight="800" text-anchor="middle">ONE PIECE (17)</text>
-<text x="84" y="350" fill="#bfefff" font-size="11" text-anchor="middle">Luffy gigante ×3</text>
-<g><rect x="150" y="306" width="96" height="62" rx="12" fill="none" stroke="#3ec6ff" stroke-width="2" stroke-dasharray="5 4"/>
-<text x="198" y="330" fill="#fff" font-size="12" font-weight="800" text-anchor="middle">CRUNCHYROLL</text>
-<text x="198" y="347" fill="#bfefff" font-size="10.5" text-anchor="middle">nº 55 · perto da R. J</text></g>
-<!-- lado direito: palcos -->
-<g filter="url(#sh)"><rect x="300" y="104" width="76" height="140" rx="12" fill="#8a3d14"/></g>
-<text x="338" y="146" fill="#fff" font-size="13" font-weight="800" text-anchor="middle">THUNDER</text>
-<text x="338" y="174" fill="#ffd9c2" font-size="11" text-anchor="middle">Omelete</text>
-<text x="338" y="196" fill="#ffd9c2" font-size="11" text-anchor="middle">Blast!</text>
-<g filter="url(#sh)"><rect x="216" y="104" width="76" height="46" rx="10" fill="#8a3d14"/></g>
-<text x="254" y="124" fill="#fff" font-size="12" font-weight="800" text-anchor="middle">CAPCOM</text><text x="254" y="140" fill="#ffd9c2" font-size="10" text-anchor="middle">22 · R. 4 × R. F</text>
-<g filter="url(#sh)"><rect x="262" y="298" width="114" height="46" rx="10" fill="#8a3d14"/></g>
-<text x="319" y="317" fill="#fff" font-size="9.5" font-weight="800" text-anchor="middle">ARENA VINGADORES</text><text x="319" y="333" fill="#ffd9c2" font-size="10" text-anchor="middle">Dr. Destino (14)</text>
-<!-- outros pontos -->
-<g font-size="10" fill="#9fb0e6" text-anchor="middle"><text x="100" y="396">Mentos 37 · Pokémon 39 e 59</text><text x="100" y="410">números na seção Números</text></g>
-<!-- entrada -->
-<path d="M170 495 h60 l-8 22 h-44z" fill="#ffd23f"/><text x="200" y="534" fill="#ffd23f" font-size="12" font-weight="800" text-anchor="middle">ENTRADA (2) · transfer do metrô (5)</text>
-<!-- rota -->
-<g fill="none" stroke="#ff2e88" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
-<polyline class="dash" points="200,495 200,368"/>
-<polyline class="dash" points="150,337 142,337"/>
-<polyline class="dash" points="236,306 236,288 254,250 254,150"/>
-<polyline class="dash" points="216,127 170,127 170,244 70,244"/></g>
-<g font-size="13" font-weight="800" text-anchor="middle" fill="#fff"><circle cx="200" cy="470" r="13" fill="#ff2e88" stroke="#fff" stroke-width="2"/><text x="200" y="475">1</text><circle cx="222" cy="368" r="13" fill="#ff2e88" stroke="#fff" stroke-width="2"/><text x="222" y="373">2</text><circle cx="118" cy="368" r="13" fill="#ff2e88" stroke="#fff" stroke-width="2"/><text x="118" y="373">3</text><circle cx="230" cy="152" r="13" fill="#ff2e88" stroke="#fff" stroke-width="2"/><text x="230" y="157">4</text><circle cx="70" cy="226" r="13" fill="#ff2e88" stroke="#fff" stroke-width="2"/><text x="70" y="231">5</text></g>
-</svg></div>
-<div class="legend"><span><i style="background:#1d5c88"></i>Lado esquerdo (anime, castelo)</span><span><i style="background:#8a3d14"></i>Lado direito (Marvel, Thunder)</span><span><i style="background:#ff2e88"></i>Sua rota</span><span><i style="border:2px dashed #3ec6ff"></i>Posição a confirmar</span></div>
-<p class="warn">Se se perder, volte para a Epic Street. Embaixo é a entrada (Rua 1), em cima é a comida (Rua 4). Ruas com letra: A do lado dos palcos da direita, O do lado do castelo.</p>
+<h2>Planta do pavilhão: todos os estandes</h2>
+<p class="sub">Desenhada com as posições do guia Jovvi TCG, feito a partir do mapa oficial. O mapa está em pé: <b>você entra embaixo, pelos Portões 2 ou 3, e vai subindo</b>. Rosa = sua rota · borda amarela = tem brinde · azul = anime.</p>
+<div class="zoom"><button data-z="1">Inteiro</button><button data-z="1.6">Zoom 1,6×</button><button data-z="2.3">Zoom 2,3×</button></div>
+<div class="map mapbox" id="mapbox"><div id="mapin"><svg id="bigmap" viewBox="0 0 466 1888"  role="img" aria-label="Planta do pavilhão com todos os estandes">
+<rect x="20" y="40" width="426" height="1818" rx="14" fill="#14204a" stroke="#3a4c8a" stroke-width="2"/>
+<rect x="64.0" y="50" width="16" height="1798" fill="#26346a" opacity="1"/>
+<text transform="translate(76.0 120) rotate(90)" font-size="11" font-weight="800" fill="#c7d0f2" text-anchor="middle">RUA 4 · comida</text>
+<text transform="translate(76.0 1728) rotate(90)" font-size="11" font-weight="800" fill="#c7d0f2" text-anchor="middle">RUA 4 · comida</text>
+<rect x="153.0" y="50" width="22" height="1798" fill="#ffd23f" opacity="0.95"/>
+<text transform="translate(168.0 120) rotate(90)" font-size="11" font-weight="800" fill="#0d1630" text-anchor="middle">EPIC STREET</text>
+<text transform="translate(168.0 1728) rotate(90)" font-size="11" font-weight="800" fill="#0d1630" text-anchor="middle">EPIC STREET</text>
+<rect x="246.8" y="50" width="16" height="1798" fill="#26346a" opacity="1"/>
+<text transform="translate(258.8 120) rotate(90)" font-size="11" font-weight="800" fill="#c7d0f2" text-anchor="middle">RUA 2</text>
+<text transform="translate(258.8 1728) rotate(90)" font-size="11" font-weight="800" fill="#c7d0f2" text-anchor="middle">RUA 2</text>
+<rect x="336.0" y="50" width="16" height="1798" fill="#26346a" opacity="1"/>
+<text transform="translate(348.0 120) rotate(90)" font-size="11" font-weight="800" fill="#c7d0f2" text-anchor="middle">RUA 1</text>
+<text transform="translate(348.0 1728) rotate(90)" font-size="11" font-weight="800" fill="#c7d0f2" text-anchor="middle">RUA 1</text>
+<line x1="24" y1="105.6" x2="442" y2="105.6" stroke="#2b3a6e" stroke-width="1.2" stroke-dasharray="3 4"/>
+<text x="454" y="109.6" font-size="12" font-weight="800" fill="#7f90c8" text-anchor="end">O</text>
+<line x1="24" y1="213.6" x2="442" y2="213.6" stroke="#2b3a6e" stroke-width="1.2" stroke-dasharray="3 4"/>
+<text x="454" y="217.6" font-size="12" font-weight="800" fill="#7f90c8" text-anchor="end">N</text>
+<line x1="24" y1="266.4" x2="442" y2="266.4" stroke="#2b3a6e" stroke-width="1.2" stroke-dasharray="3 4"/>
+<text x="454" y="270.4" font-size="12" font-weight="800" fill="#7f90c8" text-anchor="end">M</text>
+<line x1="24" y1="346.0" x2="442" y2="346.0" stroke="#2b3a6e" stroke-width="1.2" stroke-dasharray="3 4"/>
+<text x="454" y="350.0" font-size="12" font-weight="800" fill="#7f90c8" text-anchor="end">L</text>
+<line x1="24" y1="425.6" x2="442" y2="425.6" stroke="#2b3a6e" stroke-width="1.2" stroke-dasharray="3 4"/>
+<text x="454" y="429.6" font-size="12" font-weight="800" fill="#7f90c8" text-anchor="end">K</text>
+<line x1="24" y1="505.2" x2="442" y2="505.2" stroke="#2b3a6e" stroke-width="1.2" stroke-dasharray="3 4"/>
+<text x="454" y="509.2" font-size="12" font-weight="800" fill="#7f90c8" text-anchor="end">J</text>
+<line x1="24" y1="584.8" x2="442" y2="584.8" stroke="#2b3a6e" stroke-width="1.2" stroke-dasharray="3 4"/>
+<text x="454" y="588.8" font-size="12" font-weight="800" fill="#7f90c8" text-anchor="end">I</text>
+<line x1="24" y1="664.4" x2="442" y2="664.4" stroke="#2b3a6e" stroke-width="1.2" stroke-dasharray="3 4"/>
+<text x="454" y="668.4" font-size="12" font-weight="800" fill="#7f90c8" text-anchor="end">H</text>
+<line x1="24" y1="744.0" x2="442" y2="744.0" stroke="#2b3a6e" stroke-width="1.2" stroke-dasharray="3 4"/>
+<text x="454" y="748.0" font-size="12" font-weight="800" fill="#7f90c8" text-anchor="end">G</text>
+<line x1="24" y1="852.0" x2="442" y2="852.0" stroke="#2b3a6e" stroke-width="1.2" stroke-dasharray="3 4"/>
+<text x="454" y="856.0" font-size="12" font-weight="800" fill="#7f90c8" text-anchor="end">F</text>
+<line x1="24" y1="960.4" x2="442" y2="960.4" stroke="#2b3a6e" stroke-width="1.2" stroke-dasharray="3 4"/>
+<text x="454" y="964.4" font-size="12" font-weight="800" fill="#7f90c8" text-anchor="end">E</text>
+<line x1="24" y1="1068.8" x2="442" y2="1068.8" stroke="#2b3a6e" stroke-width="1.2" stroke-dasharray="3 4"/>
+<text x="454" y="1072.8" font-size="12" font-weight="800" fill="#7f90c8" text-anchor="end">D</text>
+<line x1="24" y1="1176.8" x2="442" y2="1176.8" stroke="#2b3a6e" stroke-width="1.2" stroke-dasharray="3 4"/>
+<text x="454" y="1180.8" font-size="12" font-weight="800" fill="#7f90c8" text-anchor="end">C</text>
+<line x1="24" y1="1285.2" x2="442" y2="1285.2" stroke="#2b3a6e" stroke-width="1.2" stroke-dasharray="3 4"/>
+<text x="454" y="1289.2" font-size="12" font-weight="800" fill="#7f90c8" text-anchor="end">B</text>
+<line x1="24" y1="1393.6" x2="442" y2="1393.6" stroke="#2b3a6e" stroke-width="1.2" stroke-dasharray="3 4"/>
+<text x="454" y="1397.6" font-size="12" font-weight="800" fill="#7f90c8" text-anchor="end">A</text>
+<text x="233.0" y="30" font-size="13" font-weight="800" fill="#3ec6ff" text-anchor="middle">▲ lado do castelo · Universe, Magic, Omni, One Piece (posição a confirmar)</text>
+<rect x="22" y="1476.0" width="124" height="30" rx="8" fill="#8a3d14"/><text x="84" y="1496.0" font-size="12" font-weight="800" fill="#fff" text-anchor="middle">Palco Blast!</text>
+<rect x="112.80000000000001" y="1492.0" width="124" height="30" rx="8" fill="#8a3d14"/><text x="174.8" y="1512.0" font-size="12" font-weight="800" fill="#fff" text-anchor="middle">Palco Omelete</text>
+<rect x="50.8" y="1660.0" width="124" height="30" rx="8" fill="#8a3d14"/><text x="112.8" y="1680.0" font-size="12" font-weight="800" fill="#fff" text-anchor="middle">CCXPlay · Red Bull</text>
+<text x="233.0" y="1874" font-size="13" font-weight="800" fill="#ff8a3d" text-anchor="middle">▼ lado dos palcos grandes (Thunder, a confirmar)</text>
+<rect x="418" y="764.0" width="22" height="60" rx="6" fill="#ffd23f"/><text transform="translate(433 794.0) rotate(90)" font-size="10" font-weight="800" fill="#0d1630" text-anchor="middle">Portão 5</text>
+<rect x="418" y="996.0" width="22" height="60" rx="6" fill="#ffd23f"/><text transform="translate(433 1026.0) rotate(90)" font-size="10" font-weight="800" fill="#0d1630" text-anchor="middle">Portão 4</text>
+<rect x="418" y="1206.4" width="22" height="60" rx="6" fill="#ffd23f"/><text transform="translate(433 1236.4) rotate(90)" font-size="10" font-weight="800" fill="#0d1630" text-anchor="middle">Portão 3</text>
+<rect x="418" y="1417.2" width="22" height="60" rx="6" fill="#ffd23f"/><text transform="translate(433 1447.2) rotate(90)" font-size="10" font-weight="800" fill="#0d1630" text-anchor="middle">Portão 2</text>
+<rect x="418" y="1575.2" width="22" height="60" rx="6" fill="#ffd23f"/><text transform="translate(433 1605.2) rotate(90)" font-size="10" font-weight="800" fill="#0d1630" text-anchor="middle">Portão 1 pref.</text>
+<text transform="translate(44.8 749.6) rotate(90)" font-size="11" fill="#c7d0f2" text-anchor="middle">praça de alimentação</text>
+<g class="st" data-n="81"><circle cx="308.0" cy="420.4" r="9" fill="#5b6aa8" stroke="#0d1630" stroke-width="1.5"/><text x="308.0" y="424.4" font-size="9.5" font-weight="800" fill="#fff" text-anchor="middle">81</text><text x="320.0" text-anchor="start" y="424.4" font-size="9.5" font-weight="600" fill="#b9c3e6" paint-order="stroke" stroke="#14204a" stroke-width="3">Piovesan</text></g>
+<g class="st" data-n="83"><circle cx="102.0" cy="436.4" r="9" fill="#5b6aa8" stroke="#0d1630" stroke-width="1.5"/><text x="102.0" y="440.4" font-size="9.5" font-weight="800" fill="#fff" text-anchor="middle">83</text><text x="114.0" text-anchor="start" y="440.4" font-size="9.5" font-weight="600" fill="#b9c3e6" paint-order="stroke" stroke="#14204a" stroke-width="3">Rovani</text></g>
+<g class="st" data-n="62"><circle cx="281.6" cy="428.4" r="9" fill="#5b6aa8" stroke="#ffd23f" stroke-width="2.5"/><text x="281.6" y="432.4" font-size="9.5" font-weight="800" fill="#fff" text-anchor="middle">62</text><text x="293.6" text-anchor="start" y="432.4" font-size="9.5" font-weight="600" fill="#b9c3e6" paint-order="stroke" stroke="#14204a" stroke-width="3">Big Head</text></g>
+<g class="st" data-n="64"><circle cx="140.0" cy="270.0" r="9" fill="#5b6aa8" stroke="#0d1630" stroke-width="1.5"/><text x="140.0" y="274.0" font-size="9.5" font-weight="800" fill="#fff" text-anchor="middle">64</text><text x="152.0" text-anchor="start" y="274.0" font-size="9.5" font-weight="600" fill="#b9c3e6" paint-order="stroke" stroke="#14204a" stroke-width="3">Dark Lab</text></g>
+<g class="st" data-n="67"><circle cx="308.0" cy="433.2" r="9" fill="#5b6aa8" stroke="#0d1630" stroke-width="1.5"/><text x="308.0" y="437.2" font-size="9.5" font-weight="800" fill="#fff" text-anchor="middle">67</text><text x="320.0" text-anchor="start" y="437.2" font-size="9.5" font-weight="600" fill="#b9c3e6" paint-order="stroke" stroke="#14204a" stroke-width="3">Geekiosque</text></g>
+<g class="st" data-n="82"><circle cx="229.6" cy="650.8" r="9" fill="#5b6aa8" stroke="#0d1630" stroke-width="1.5"/><text x="229.6" y="654.8" font-size="9.5" font-weight="800" fill="#fff" text-anchor="middle">82</text><text x="241.6" text-anchor="start" y="654.8" font-size="9.5" font-weight="600" fill="#b9c3e6" paint-order="stroke" stroke="#14204a" stroke-width="3">Piticas</text></g>
+<g class="st" data-n="34"><circle cx="280.0" cy="993.2" r="9" fill="#5b6aa8" stroke="#0d1630" stroke-width="1.5"/><text x="280.0" y="997.2" font-size="9.5" font-weight="800" fill="#fff" text-anchor="middle">34</text><text x="292.0" text-anchor="start" y="997.2" font-size="9.5" font-weight="600" fill="#b9c3e6" paint-order="stroke" stroke="#14204a" stroke-width="3">Jeep</text></g>
+<g class="st" data-n="35"><circle cx="230.4" cy="1040.0" r="9" fill="#5b6aa8" stroke="#0d1630" stroke-width="1.5"/><text x="230.4" y="1044.0" font-size="9.5" font-weight="800" fill="#fff" text-anchor="middle">35</text><text x="242.4" text-anchor="start" y="1044.0" font-size="9.5" font-weight="600" fill="#b9c3e6" paint-order="stroke" stroke="#14204a" stroke-width="3">KFC</text></g>
+<g class="st" data-n="36"><circle cx="164.0" cy="652.8" r="9" fill="#5b6aa8" stroke="#0d1630" stroke-width="1.5"/><text x="164.0" y="656.8" font-size="9.5" font-weight="800" fill="#fff" text-anchor="middle">36</text><text x="176.0" text-anchor="start" y="656.8" font-size="9.5" font-weight="600" fill="#b9c3e6" paint-order="stroke" stroke="#14204a" stroke-width="3">LEGO</text></g>
+<g class="st" data-n="48"><circle cx="100.8" cy="732.0" r="9" fill="#5b6aa8" stroke="#0d1630" stroke-width="1.5"/><text x="100.8" y="736.0" font-size="9.5" font-weight="800" fill="#fff" text-anchor="middle">48</text><text x="112.8" text-anchor="start" y="736.0" font-size="9.5" font-weight="600" fill="#b9c3e6" paint-order="stroke" stroke="#14204a" stroke-width="3">SESI</text></g>
+<g class="st" data-n="61"><circle cx="331.6" cy="465.6" r="9" fill="#5b6aa8" stroke="#0d1630" stroke-width="1.5"/><text x="331.6" y="469.6" font-size="9.5" font-weight="800" fill="#fff" text-anchor="middle">61</text><text x="343.6" text-anchor="start" y="469.6" font-size="9.5" font-weight="600" fill="#b9c3e6" paint-order="stroke" stroke="#14204a" stroke-width="3">Aleph</text></g>
+<g class="st" data-n="66"><circle cx="166.0" cy="465.6" r="9" fill="#5b6aa8" stroke="#0d1630" stroke-width="1.5"/><text x="166.0" y="469.6" font-size="9.5" font-weight="800" fill="#fff" text-anchor="middle">66</text><text x="178.0" text-anchor="start" y="469.6" font-size="9.5" font-weight="600" fill="#b9c3e6" paint-order="stroke" stroke="#14204a" stroke-width="3">Fandom Box</text></g>
+<g class="st" data-n="68"><circle cx="166.0" cy="544.8" r="9" fill="#5b6aa8" stroke="#0d1630" stroke-width="1.5"/><text x="166.0" y="548.8" font-size="9.5" font-weight="800" fill="#fff" text-anchor="middle">68</text><text x="178.0" text-anchor="start" y="548.8" font-size="9.5" font-weight="600" fill="#b9c3e6" paint-order="stroke" stroke="#14204a" stroke-width="3">Grok Games</text></g>
+<g class="st" data-n="72"><circle cx="253.6" cy="573.6" r="9" fill="#3ec6ff" stroke="#0d1630" stroke-width="1.5"/><text x="253.6" y="577.6" font-size="9.5" font-weight="800" fill="#fff" text-anchor="middle">72</text><text x="265.6" text-anchor="start" y="577.6" font-size="9.5" font-weight="600" fill="#b9c3e6" paint-order="stroke" stroke="#14204a" stroke-width="3">Jambô</text></g>
+<g class="st" data-n="74"><circle cx="34.8" cy="742.8" r="9" fill="#5b6aa8" stroke="#0d1630" stroke-width="1.5"/><text x="34.8" y="746.8" font-size="9.5" font-weight="800" fill="#fff" text-anchor="middle">74</text><text x="46.8" text-anchor="start" y="746.8" font-size="9.5" font-weight="600" fill="#b9c3e6" paint-order="stroke" stroke="#14204a" stroke-width="3">Krispy Kreme</text></g>
+<g class="st" data-n="77"><circle cx="100.8" cy="346.8" r="9" fill="#5b6aa8" stroke="#0d1630" stroke-width="1.5"/><text x="100.8" y="350.8" font-size="9.5" font-weight="800" fill="#fff" text-anchor="middle">77</text><text x="112.8" text-anchor="start" y="350.8" font-size="9.5" font-weight="600" fill="#b9c3e6" paint-order="stroke" stroke="#14204a" stroke-width="3">Loja SdA</text></g>
+<g class="st" data-n="85"><circle cx="76.0" cy="652.8" r="9" fill="#5b6aa8" stroke="#0d1630" stroke-width="1.5"/><text x="76.0" y="656.8" font-size="9.5" font-weight="800" fill="#fff" text-anchor="middle">85</text><text x="88.0" text-anchor="start" y="656.8" font-size="9.5" font-weight="600" fill="#b9c3e6" paint-order="stroke" stroke="#14204a" stroke-width="3">Shopee</text></g>
+<g class="st" data-n="88"><circle cx="253.6" cy="492.8" r="9" fill="#5b6aa8" stroke="#0d1630" stroke-width="1.5"/><text x="253.6" y="496.8" font-size="9.5" font-weight="800" fill="#fff" text-anchor="middle">88</text><text x="265.6" text-anchor="start" y="496.8" font-size="9.5" font-weight="600" fill="#b9c3e6" paint-order="stroke" stroke="#14204a" stroke-width="3">Zona Criativa</text></g>
+<g class="st" data-n="18"><circle cx="191.2" cy="580.4" r="9" fill="#5b6aa8" stroke="#0d1630" stroke-width="1.5"/><text x="191.2" y="584.4" font-size="9.5" font-weight="800" fill="#fff" text-anchor="middle">18</text><text x="203.2" text-anchor="start" y="584.4" font-size="9.5" font-weight="600" fill="#b9c3e6" paint-order="stroke" stroke="#14204a" stroke-width="3">3 Corações/HP</text></g>
+<g class="st" data-n="19"><circle cx="280.8" cy="393.2" r="9" fill="#5b6aa8" stroke="#0d1630" stroke-width="1.5"/><text x="280.8" y="397.2" font-size="9.5" font-weight="800" fill="#fff" text-anchor="middle">19</text><text x="292.8" text-anchor="start" y="397.2" font-size="9.5" font-weight="600" fill="#b9c3e6" paint-order="stroke" stroke="#14204a" stroke-width="3">ADV Tattoo</text></g>
+<g class="st" data-n="20"><circle cx="256.0" cy="1023.2" r="9" fill="#5b6aa8" stroke="#0d1630" stroke-width="1.5"/><text x="256.0" y="1027.2" font-size="9.5" font-weight="800" fill="#fff" text-anchor="middle">20</text><text x="268.0" text-anchor="start" y="1027.2" font-size="9.5" font-weight="600" fill="#b9c3e6" paint-order="stroke" stroke="#14204a" stroke-width="3">Albany</text></g>
+<g class="st tg" data-n="22"><circle cx="101.6" cy="911.6" r="12" fill="#ff2e88" stroke="#0d1630" stroke-width="1.5"/><text x="101.6" y="915.6" font-size="11" font-weight="800" fill="#fff" text-anchor="middle">22</text><text x="86.6" text-anchor="end" y="915.6" font-size="11" font-weight="800" fill="#fff" paint-order="stroke" stroke="#14204a" stroke-width="3">Capcom</text></g>
+<g class="st" data-n="24"><circle cx="307.6" cy="499.6" r="9" fill="#5b6aa8" stroke="#0d1630" stroke-width="1.5"/><text x="307.6" y="503.6" font-size="9.5" font-weight="800" fill="#fff" text-anchor="middle">24</text><text x="319.6" text-anchor="start" y="503.6" font-size="9.5" font-weight="600" fill="#b9c3e6" paint-order="stroke" stroke="#14204a" stroke-width="3">Ciberland</text></g>
+<g class="st" data-n="25"><circle cx="31.6" cy="424.0" r="9" fill="#5b6aa8" stroke="#0d1630" stroke-width="1.5"/><text x="31.6" y="428.0" font-size="9.5" font-weight="800" fill="#fff" text-anchor="middle">25</text><text x="43.6" text-anchor="start" y="428.0" font-size="9.5" font-weight="600" fill="#b9c3e6" paint-order="stroke" stroke="#14204a" stroke-width="3">Cup Noodles</text></g>
+<g class="st" data-n="25"><circle cx="139.6" cy="911.6" r="9" fill="#5b6aa8" stroke="#0d1630" stroke-width="1.5"/><text x="139.6" y="915.6" font-size="9.5" font-weight="800" fill="#fff" text-anchor="middle">25</text><text x="151.6" text-anchor="start" y="915.6" font-size="9.5" font-weight="600" fill="#b9c3e6" paint-order="stroke" stroke="#14204a" stroke-width="3">Cup Noodles</text></g>
+<g class="st" data-n="27"><circle cx="365.2" cy="335.6" r="9" fill="#5b6aa8" stroke="#0d1630" stroke-width="1.5"/><text x="365.2" y="339.6" font-size="9.5" font-weight="800" fill="#fff" text-anchor="middle">27</text><text x="377.2" text-anchor="start" y="339.6" font-size="9.5" font-weight="600" fill="#b9c3e6" paint-order="stroke" stroke="#14204a" stroke-width="3">Epic Patties</text></g>
+<g class="st" data-n="30"><circle cx="139.6" cy="954.8" r="9" fill="#5b6aa8" stroke="#0d1630" stroke-width="1.5"/><text x="139.6" y="958.8" font-size="9.5" font-weight="800" fill="#fff" text-anchor="middle">30</text><text x="151.6" text-anchor="start" y="958.8" font-size="9.5" font-weight="600" fill="#b9c3e6" paint-order="stroke" stroke="#14204a" stroke-width="3">Honda Kuromi</text></g>
+<g class="st" data-n="31"><circle cx="378.4" cy="1529.2" r="9" fill="#5b6aa8" stroke="#0d1630" stroke-width="1.5"/><text x="378.4" y="1533.2" font-size="9.5" font-weight="800" fill="#fff" text-anchor="middle">31</text><text x="390.4" text-anchor="start" y="1533.2" font-size="9.5" font-weight="600" fill="#b9c3e6" paint-order="stroke" stroke="#14204a" stroke-width="3">Inst. Senna</text></g>
+<g class="st" data-n="33"><circle cx="191.2" cy="846.8" r="9" fill="#5b6aa8" stroke="#0d1630" stroke-width="1.5"/><text x="191.2" y="850.8" font-size="9.5" font-weight="800" fill="#fff" text-anchor="middle">33</text><text x="203.2" text-anchor="start" y="850.8" font-size="9.5" font-weight="600" fill="#b9c3e6" paint-order="stroke" stroke="#14204a" stroke-width="3">JBL</text></g>
+<g class="st" data-n="40"><circle cx="341.6" cy="515.6" r="9" fill="#5b6aa8" stroke="#0d1630" stroke-width="1.5"/><text x="341.6" y="519.6" font-size="9.5" font-weight="800" fill="#fff" text-anchor="middle">40</text><text x="353.6" text-anchor="start" y="519.6" font-size="9.5" font-weight="600" fill="#b9c3e6" paint-order="stroke" stroke="#14204a" stroke-width="3">Prefeitura</text></g>
+<g class="st" data-n="41"><circle cx="60.0" cy="724.4" r="9" fill="#5b6aa8" stroke="#0d1630" stroke-width="1.5"/><text x="60.0" y="728.4" font-size="9.5" font-weight="800" fill="#fff" text-anchor="middle">41</text><text x="72.0" text-anchor="start" y="728.4" font-size="9.5" font-weight="600" fill="#b9c3e6" paint-order="stroke" stroke="#14204a" stroke-width="3">Pringles</text></g>
+<g class="st" data-n="42"><circle cx="101.6" cy="630.8" r="9" fill="#5b6aa8" stroke="#0d1630" stroke-width="1.5"/><text x="101.6" y="634.8" font-size="9.5" font-weight="800" fill="#fff" text-anchor="middle">42</text><text x="113.6" text-anchor="start" y="634.8" font-size="9.5" font-weight="600" fill="#b9c3e6" paint-order="stroke" stroke="#14204a" stroke-width="3">Rádio Disney</text></g>
+<g class="st" data-n="44"><circle cx="101.6" cy="566.0" r="9" fill="#5b6aa8" stroke="#0d1630" stroke-width="1.5"/><text x="101.6" y="570.0" font-size="9.5" font-weight="800" fill="#fff" text-anchor="middle">44</text><text x="113.6" text-anchor="start" y="570.0" font-size="9.5" font-weight="600" fill="#b9c3e6" paint-order="stroke" stroke="#14204a" stroke-width="3">Redragon</text></g>
+<g class="st" data-n="47"><circle cx="101.6" cy="712.0" r="9" fill="#5b6aa8" stroke="#0d1630" stroke-width="1.5"/><text x="101.6" y="716.0" font-size="9.5" font-weight="800" fill="#fff" text-anchor="middle">47</text><text x="113.6" text-anchor="start" y="716.0" font-size="9.5" font-weight="600" fill="#b9c3e6" paint-order="stroke" stroke="#14204a" stroke-width="3">Sebrae</text></g>
+<g class="st" data-n="49"><circle cx="378.4" cy="1109.6" r="9" fill="#5b6aa8" stroke="#0d1630" stroke-width="1.5"/><text x="378.4" y="1113.6" font-size="9.5" font-weight="800" fill="#fff" text-anchor="middle">49</text><text x="390.4" text-anchor="start" y="1113.6" font-size="9.5" font-weight="600" fill="#b9c3e6" paint-order="stroke" stroke="#14204a" stroke-width="3">SOS Mata</text></g>
+<g class="st" data-n="50"><circle cx="380.8" cy="713.6" r="9" fill="#5b6aa8" stroke="#0d1630" stroke-width="1.5"/><text x="380.8" y="717.6" font-size="9.5" font-weight="800" fill="#fff" text-anchor="middle">50</text><text x="392.8" text-anchor="start" y="717.6" font-size="9.5" font-weight="600" fill="#b9c3e6" paint-order="stroke" stroke="#14204a" stroke-width="3">SP Invisível</text></g>
+<g class="st" data-n="52"><circle cx="101.6" cy="262.0" r="9" fill="#5b6aa8" stroke="#0d1630" stroke-width="1.5"/><text x="101.6" y="266.0" font-size="9.5" font-weight="800" fill="#fff" text-anchor="middle">52</text><text x="113.6" text-anchor="start" y="266.0" font-size="9.5" font-weight="600" fill="#b9c3e6" paint-order="stroke" stroke="#14204a" stroke-width="3">Descanso</text></g>
+<g class="st" data-n="54"><circle cx="240.0" cy="789.2" r="9" fill="#5b6aa8" stroke="#0d1630" stroke-width="1.5"/><text x="240.0" y="793.2" font-size="9.5" font-weight="800" fill="#fff" text-anchor="middle">54</text><text x="252.0" text-anchor="start" y="793.2" font-size="9.5" font-weight="600" fill="#b9c3e6" paint-order="stroke" stroke="#14204a" stroke-width="3">Chiaroscuro</text></g>
+<g class="st tg" data-n="57"><circle cx="278.8" cy="1306.0" r="12" fill="#ff2e88" stroke="#0d1630" stroke-width="1.5"/><text x="278.8" y="1310.0" font-size="11" font-weight="800" fill="#fff" text-anchor="middle">57</text><text x="293.8" text-anchor="start" y="1310.0" font-size="11" font-weight="800" fill="#fff" paint-order="stroke" stroke="#14204a" stroke-width="3">Harry Potter</text></g>
+<g class="st" data-n="65"><circle cx="280.8" cy="485.2" r="9" fill="#5b6aa8" stroke="#0d1630" stroke-width="1.5"/><text x="280.8" y="489.2" font-size="9.5" font-weight="800" fill="#fff" text-anchor="middle">65</text><text x="292.8" text-anchor="start" y="489.2" font-size="9.5" font-weight="600" fill="#b9c3e6" paint-order="stroke" stroke="#14204a" stroke-width="3">Sylvanian</text></g>
+<g class="st" data-n="70"><circle cx="60.0" cy="618.4" r="9" fill="#5b6aa8" stroke="#0d1630" stroke-width="1.5"/><text x="60.0" y="622.4" font-size="9.5" font-weight="800" fill="#fff" text-anchor="middle">70</text><text x="72.0" text-anchor="start" y="622.4" font-size="9.5" font-weight="600" fill="#b9c3e6" paint-order="stroke" stroke="#14204a" stroke-width="3">Heineken</text></g>
+<g class="st" data-n="74"><circle cx="60.0" cy="330.4" r="9" fill="#5b6aa8" stroke="#0d1630" stroke-width="1.5"/><text x="60.0" y="334.4" font-size="9.5" font-weight="800" fill="#fff" text-anchor="middle">74</text><text x="72.0" text-anchor="start" y="334.4" font-size="9.5" font-weight="600" fill="#b9c3e6" paint-order="stroke" stroke="#14204a" stroke-width="3">Krispy Kreme</text></g>
+<g class="st" data-n="74"><circle cx="60.0" cy="1232.0" r="9" fill="#5b6aa8" stroke="#0d1630" stroke-width="1.5"/><text x="60.0" y="1236.0" font-size="9.5" font-weight="800" fill="#fff" text-anchor="middle">74</text><text x="72.0" text-anchor="start" y="1236.0" font-size="9.5" font-weight="600" fill="#b9c3e6" paint-order="stroke" stroke="#14204a" stroke-width="3">Krispy Kreme</text></g>
+<g class="st" data-n="75"><circle cx="247.6" cy="427.6" r="9" fill="#5b6aa8" stroke="#0d1630" stroke-width="1.5"/><text x="247.6" y="431.6" font-size="9.5" font-weight="800" fill="#fff" text-anchor="middle">75</text><text x="259.6" text-anchor="start" y="431.6" font-size="9.5" font-weight="600" fill="#b9c3e6" paint-order="stroke" stroke="#14204a" stroke-width="3">Loja Batman</text></g>
+<g class="st" data-n="76"><circle cx="324.0" cy="1170.8" r="9" fill="#5b6aa8" stroke="#0d1630" stroke-width="1.5"/><text x="324.0" y="1174.8" font-size="9.5" font-weight="800" fill="#fff" text-anchor="middle">76</text><text x="336.0" text-anchor="start" y="1174.8" font-size="9.5" font-weight="600" fill="#b9c3e6" paint-order="stroke" stroke="#14204a" stroke-width="3">Loja HP</text></g>
+<g class="st" data-n="84"><circle cx="191.2" cy="326.8" r="9" fill="#5b6aa8" stroke="#0d1630" stroke-width="1.5"/><text x="191.2" y="330.8" font-size="9.5" font-weight="800" fill="#fff" text-anchor="middle">84</text><text x="203.2" text-anchor="start" y="330.8" font-size="9.5" font-weight="600" fill="#b9c3e6" paint-order="stroke" stroke="#14204a" stroke-width="3">Shein</text></g>
+<g class="st tg" data-n="59"><circle cx="203.2" cy="149.6" r="12" fill="#ff2e88" stroke="#0d1630" stroke-width="1.5"/><text x="203.2" y="153.6" font-size="11" font-weight="800" fill="#fff" text-anchor="middle">59</text><text x="218.2" text-anchor="start" y="153.6" font-size="11" font-weight="800" fill="#fff" paint-order="stroke" stroke="#14204a" stroke-width="3">Pokémon Exp.</text></g>
+<g class="st" data-n="79"><circle cx="103.6" cy="396.8" r="9" fill="#5b6aa8" stroke="#0d1630" stroke-width="1.5"/><text x="103.6" y="400.8" font-size="9.5" font-weight="800" fill="#fff" text-anchor="middle">79</text><text x="115.6" text-anchor="start" y="400.8" font-size="9.5" font-weight="600" fill="#b9c3e6" paint-order="stroke" stroke="#14204a" stroke-width="3">Mundo Colec.</text></g>
+<g class="st" data-n="63"><circle cx="231.6" cy="556.4" r="9" fill="#5b6aa8" stroke="#0d1630" stroke-width="1.5"/><text x="231.6" y="560.4" font-size="9.5" font-weight="800" fill="#fff" text-anchor="middle">63</text><text x="243.6" text-anchor="start" y="560.4" font-size="9.5" font-weight="600" fill="#b9c3e6" paint-order="stroke" stroke="#14204a" stroke-width="3">Blokees</text></g>
+<g class="st" data-n="45"><circle cx="141.6" cy="793.6" r="9" fill="#5b6aa8" stroke="#0d1630" stroke-width="1.5"/><text x="141.6" y="797.6" font-size="9.5" font-weight="800" fill="#fff" text-anchor="middle">45</text><text x="153.6" text-anchor="start" y="797.6" font-size="9.5" font-weight="600" fill="#b9c3e6" paint-order="stroke" stroke="#14204a" stroke-width="3">Sato</text></g>
+<g class="st" data-n="23"><circle cx="231.6" cy="476.0" r="9" fill="#3ec6ff" stroke="#ffd23f" stroke-width="2.5"/><text x="231.6" y="480.0" font-size="9.5" font-weight="800" fill="#fff" text-anchor="middle">23</text><text x="243.6" text-anchor="start" y="480.0" font-size="9.5" font-weight="600" fill="#b9c3e6" paint-order="stroke" stroke="#14204a" stroke-width="3">CCG Naruto</text></g>
+<g class="st tg" data-n="80"><circle cx="193.6" cy="728.4" r="12" fill="#ff2e88" stroke="#0d1630" stroke-width="1.5"/><text x="193.6" y="732.4" font-size="11" font-weight="800" fill="#fff" text-anchor="middle">80</text><text x="208.6" text-anchor="start" y="732.4" font-size="11" font-weight="800" fill="#fff" paint-order="stroke" stroke="#14204a" stroke-width="3">Panini</text></g>
+<g class="st tg" data-n="87"><circle cx="141.6" cy="1014.0" r="12" fill="#ff2e88" stroke="#ffd23f" stroke-width="2.5"/><text x="141.6" y="1018.0" font-size="11" font-weight="800" fill="#fff" text-anchor="middle">87</text><text x="156.6" text-anchor="start" y="1018.0" font-size="11" font-weight="800" fill="#fff" paint-order="stroke" stroke="#14204a" stroke-width="3">Topps</text></g>
+<g class="st tg" data-n="39"><circle cx="103.6" cy="490.0" r="12" fill="#ff2e88" stroke="#ffd23f" stroke-width="2.5"/><text x="103.6" y="494.0" font-size="11" font-weight="800" fill="#fff" text-anchor="middle">39</text><text x="88.6" text-anchor="end" y="494.0" font-size="11" font-weight="800" fill="#fff" paint-order="stroke" stroke="#14204a" stroke-width="3">Pokémon GO</text></g>
+<g class="st tg" data-n="38"><circle cx="103.6" cy="1256.0" r="12" fill="#ff2e88" stroke="#ffd23f" stroke-width="2.5"/><text x="103.6" y="1260.0" font-size="11" font-weight="800" fill="#fff" text-anchor="middle">38</text><text x="118.6" text-anchor="start" y="1260.0" font-size="11" font-weight="800" fill="#fff" paint-order="stroke" stroke="#14204a" stroke-width="3">Nintendo</text></g>
+<g class="st tg" data-n="86"><circle cx="193.6" cy="410.8" r="12" fill="#ff2e88" stroke="#ffd23f" stroke-width="2.5"/><text x="193.6" y="414.8" font-size="11" font-weight="800" fill="#fff" text-anchor="middle">86</text><text x="208.6" text-anchor="start" y="414.8" font-size="11" font-weight="800" fill="#fff" paint-order="stroke" stroke="#14204a" stroke-width="3">Blind Box</text></g>
+<g class="st tg" data-n="29"><circle cx="103.6" cy="836.0" r="12" fill="#ff2e88" stroke="#0d1630" stroke-width="1.5"/><text x="103.6" y="840.0" font-size="11" font-weight="800" fill="#fff" text-anchor="middle">29</text><text x="118.6" text-anchor="start" y="840.0" font-size="11" font-weight="800" fill="#fff" paint-order="stroke" stroke="#14204a" stroke-width="3">Funko</text></g>
+<g class="st" data-n="21"><circle cx="193.2" cy="1149.6" r="9" fill="#5b6aa8" stroke="#0d1630" stroke-width="1.5"/><text x="193.2" y="1153.6" font-size="9.5" font-weight="800" fill="#fff" text-anchor="middle">21</text><text x="205.2" text-anchor="start" y="1153.6" font-size="9.5" font-weight="600" fill="#b9c3e6" paint-order="stroke" stroke="#14204a" stroke-width="3">BB Visa</text></g>
+<g class="st tg" data-n="26"><circle cx="141.6" cy="411.6" r="12" fill="#ff2e88" stroke="#ffd23f" stroke-width="2.5"/><text x="141.6" y="415.6" font-size="11" font-weight="800" fill="#fff" text-anchor="middle">26</text><text x="126.6" text-anchor="end" y="415.6" font-size="11" font-weight="800" fill="#fff" paint-order="stroke" stroke="#14204a" stroke-width="3">Dan da Dan</text></g>
+<g class="st tg" data-n="28"><circle cx="48.4" cy="822.0" r="12" fill="#ff2e88" stroke="#ffd23f" stroke-width="2.5"/><text x="48.4" y="826.0" font-size="11" font-weight="800" fill="#fff" text-anchor="middle">28</text><text x="63.4" text-anchor="start" y="826.0" font-size="11" font-weight="800" fill="#fff" paint-order="stroke" stroke="#14204a" stroke-width="3">Fanta</text></g>
+<g class="st tg" data-n="32"><circle cx="226.8" cy="975.2" r="12" fill="#ff2e88" stroke="#ffd23f" stroke-width="2.5"/><text x="226.8" y="979.2" font-size="11" font-weight="800" fill="#fff" text-anchor="middle">32</text><text x="241.8" text-anchor="start" y="979.2" font-size="11" font-weight="800" fill="#fff" paint-order="stroke" stroke="#14204a" stroke-width="3">Iron Studios</text></g>
+<g class="st tg" data-n="37"><circle cx="193.2" cy="807.6" r="12" fill="#ff2e88" stroke="#ffd23f" stroke-width="2.5"/><text x="193.2" y="811.6" font-size="11" font-weight="800" fill="#fff" text-anchor="middle">37</text><text x="208.2" text-anchor="start" y="811.6" font-size="11" font-weight="800" fill="#fff" paint-order="stroke" stroke="#14204a" stroke-width="3">Mentos</text></g>
+<g class="st tg" data-n="43"><circle cx="252.4" cy="269.6" r="12" fill="#ff2e88" stroke="#0d1630" stroke-width="1.5"/><text x="252.4" y="273.6" font-size="11" font-weight="800" fill="#fff" text-anchor="middle">43</text><text x="267.4" text-anchor="start" y="273.6" font-size="11" font-weight="800" fill="#fff" paint-order="stroke" stroke="#14204a" stroke-width="3">Red Bull</text></g>
+<g class="st tg" data-n="46"><circle cx="193.2" cy="649.2" r="12" fill="#ff2e88" stroke="#ffd23f" stroke-width="2.5"/><text x="193.2" y="653.2" font-size="11" font-weight="800" fill="#fff" text-anchor="middle">46</text><text x="208.2" text-anchor="start" y="653.2" font-size="11" font-weight="800" fill="#fff" paint-order="stroke" stroke="#14204a" stroke-width="3">Seara</text></g>
+<g class="st tg" data-n="53"><circle cx="103.6" cy="1148.0" r="12" fill="#ff2e88" stroke="#ffd23f" stroke-width="2.5"/><text x="103.6" y="1152.0" font-size="11" font-weight="800" fill="#fff" text-anchor="middle">53</text><text x="118.6" text-anchor="start" y="1152.0" font-size="11" font-weight="800" fill="#fff" paint-order="stroke" stroke="#14204a" stroke-width="3">Prime Video</text></g>
+<g class="st tg" data-n="55"><circle cx="193.2" cy="1256.0" r="12" fill="#ff2e88" stroke="#ffd23f" stroke-width="2.5"/><text x="193.2" y="1260.0" font-size="11" font-weight="800" fill="#fff" text-anchor="middle">55</text><text x="208.2" text-anchor="start" y="1260.0" font-size="11" font-weight="800" fill="#fff" paint-order="stroke" stroke="#14204a" stroke-width="3">Crunchyroll</text></g>
+<g class="st tg" data-n="56"><circle cx="141.6" cy="330.8" r="12" fill="#ff2e88" stroke="#ffd23f" stroke-width="2.5"/><text x="141.6" y="334.8" font-size="11" font-weight="800" fill="#fff" text-anchor="middle">56</text><text x="156.6" text-anchor="start" y="334.8" font-size="11" font-weight="800" fill="#fff" paint-order="stroke" stroke="#14204a" stroke-width="3">Free Fire</text></g>
+<g class="st" data-n="58"><circle cx="193.2" cy="1364.0" r="9" fill="#5b6aa8" stroke="#ffd23f" stroke-width="2.5"/><text x="193.2" y="1368.0" font-size="9.5" font-weight="800" fill="#fff" text-anchor="middle">58</text><text x="205.2" text-anchor="start" y="1368.0" font-size="9.5" font-weight="600" fill="#b9c3e6" paint-order="stroke" stroke="#14204a" stroke-width="3">Paramount+</text></g>
+<g class="st tg" data-n="60"><circle cx="103.6" cy="1364.0" r="12" fill="#ff2e88" stroke="#ffd23f" stroke-width="2.5"/><text x="103.6" y="1368.0" font-size="11" font-weight="800" fill="#fff" text-anchor="middle">60</text><text x="118.6" text-anchor="start" y="1368.0" font-size="11" font-weight="800" fill="#fff" paint-order="stroke" stroke="#14204a" stroke-width="3">Warner</text></g>
+<g class="st" data-n="69"><circle cx="141.6" cy="728.4" r="9" fill="#5b6aa8" stroke="#ffd23f" stroke-width="2.5"/><text x="141.6" y="732.4" font-size="9.5" font-weight="800" fill="#fff" text-anchor="middle">69</text><text x="153.6" text-anchor="start" y="732.4" font-size="9.5" font-weight="600" fill="#b9c3e6" paint-order="stroke" stroke="#14204a" stroke-width="3">Hasbro</text></g>
+<g class="st" data-n="69"><circle cx="258.0" cy="1074.0" r="9" fill="#5b6aa8" stroke="#ffd23f" stroke-width="2.5"/><text x="258.0" y="1078.0" font-size="9.5" font-weight="800" fill="#fff" text-anchor="middle">69</text><text x="270.0" text-anchor="start" y="1078.0" font-size="9.5" font-weight="600" fill="#b9c3e6" paint-order="stroke" stroke="#14204a" stroke-width="3">Hasbro</text></g>
+<g class="st tg" data-n="71"><circle cx="193.2" cy="505.2" r="12" fill="#ff2e88" stroke="#ffd23f" stroke-width="2.5"/><text x="193.2" y="509.2" font-size="11" font-weight="800" fill="#fff" text-anchor="middle">71</text><text x="208.2" text-anchor="start" y="509.2" font-size="11" font-weight="800" fill="#fff" paint-order="stroke" stroke="#14204a" stroke-width="3">Hello Kitty</text></g>
+<g class="st tg" data-n="73"><circle cx="141.6" cy="490.8" r="12" fill="#ff2e88" stroke="#ffd23f" stroke-width="2.5"/><text x="141.6" y="494.8" font-size="11" font-weight="800" fill="#fff" text-anchor="middle">73</text><text x="156.6" text-anchor="start" y="494.8" font-size="11" font-weight="800" fill="#fff" paint-order="stroke" stroke="#14204a" stroke-width="3">JBC</text></g>
+<g class="st tg" data-n="78"><circle cx="103.6" cy="1014.8" r="12" fill="#ff2e88" stroke="#0d1630" stroke-width="1.5"/><text x="103.6" y="1018.8" font-size="11" font-weight="800" fill="#fff" text-anchor="middle">78</text><text x="88.6" text-anchor="end" y="1018.8" font-size="11" font-weight="800" fill="#fff" paint-order="stroke" stroke="#14204a" stroke-width="3">Marvel Store</text></g>
+<g class="st" data-n="51"><circle cx="141.6" cy="636.0" r="9" fill="#5b6aa8" stroke="#ffd23f" stroke-width="2.5"/><text x="141.6" y="640.0" font-size="9.5" font-weight="800" fill="#fff" text-anchor="middle">51</text><text x="153.6" text-anchor="start" y="640.0" font-size="9.5" font-weight="600" fill="#b9c3e6" paint-order="stroke" stroke="#14204a" stroke-width="3">TuzzyCards</text></g>
+</svg></div></div>
+<div class="legend"><span><i style="background:#ff2e88"></i>Rota de hoje</span><span><i style="border:2px solid #ffd23f"></i>Tem brinde</span><span><i style="background:#3ec6ff"></i>Anime e mangá</span><span><i style="background:#5b6aa8"></i>Outros</span></div>
+<p class="warn">Ruas com letra cruzam o pavilhão (A embaixo, perto dos palcos; O em cima, perto do castelo). Toda posição é um cruzamento: "quadra C–B, entre a Epic Street e a Rua 2" = a Crunchyroll. One Piece, Thunder e os palcos do castelo não aparecem na planta do guia.</p>
 </section>
 
 <section class="band" id="numeros">
 <h2>Número de cada estande (legenda do mapa oficial)</h2>
-<p class="sub">Procure o número no mapa do app ou nas placas. A posição exata eu não consegui ver: no app, busque o nome e use "traçar rota".</p>
+<p class="sub">Procure o número na planta acima ou nas placas. No app, busque o nome e use "traçar rota".</p>
 <ul class="tips">
 <li><b>Seus alvos:</b> <span class="pin">55</span>Crunchyroll · <span class="pin">17</span>One Piece · <span class="pin">13</span>Palco Universe · <span class="pin">37</span>Mentos · <span class="pin">39</span>Pokémon GO · <span class="pin">59</span>Pokémon Experience · <span class="pin">22</span>Capcom · <span class="pin">43</span>Red Bull · <span class="pin">38</span>Nintendo</li>
 <li><b>Anime e mangá a mais:</b> <span class="pin">26</span>Dan da Dan · <span class="pin">73</span>JBC · <span class="pin">80</span>Panini · <span class="pin">72</span>Jambô · <span class="pin">56</span>Free Fire · <span class="pin">30</span>Honda e Kuromi · <span class="pin">71</span>Hello Kitty · <span class="pin">25</span>Cup Noodles</li>
@@ -118,7 +205,7 @@ footer{color:var(--mute);font-size:13px;text-align:center;padding:30px 16px 50px
 <li><b>Colecionáveis:</b> <span class="pin">29</span>Funko · <span class="pin">32</span>Iron Studios · <span class="pin">79</span>Mundo dos Colecionáveis · <span class="pin">82</span>Piticas · <span class="pin">85</span>Shopee</li>
 <li><b>Serviços:</b> <span class="pin">2</span>Entrada e saída · <span class="pin">5</span>Transfer do metrô · <span class="pin">7</span>Camarins cosplay · <span class="pin">9</span>Dimensão RPG · <span class="pin">52</span>Zona de descanso · praça de alimentação no fundo (Rua 4)</li>
 </ul>
-<p class="warn">Pistas da ordem do texto do PDF, sem certeza: Capcom (22), Pokémon GO (39), Funko (29) e Shopee (85) aparecem junto da Rua 4, no fundo. A Crunchyroll (55) aparece perto da Rua J, para o lado do castelo. Mentos (37), Batman (15) e Panini (80) aparecem perto da Epic Street. Red Bull (43) aparece perto da Rua A, do lado dos palcos.</p>
+<p class="warn">Posições: veja a planta acima. Crunchyroll (55), Nintendo (38), Harry Potter (57), Prime (53) e Warner (60) ficam do lado dos Portões 2 e 3. JBC (73), Pokémon GO (39), Dan da Dan (26) e Free Fire (56) ficam do lado do castelo.</p>
 </section>
 
 <section class="band" id="rota">
@@ -176,23 +263,24 @@ footer{color:var(--mute);font-size:13px;text-align:center;padding:30px 16px 50px
 <footer>Programação sujeita a alterações: o app oficial manda. Feito a partir do Plano v3 e do roteiro do vídeo longo no seu Drive.</footer>
 
 <script>{
+document.querySelectorAll(".zoom button").forEach(b=>b.addEventListener("click",()=>{document.getElementById("mapin").style.width=(b.dataset.z*100)+"%"}));
 const T=[
-[9,0,12,0,"Fila de entrada","Agende o que der no app enquanto espera e me avise aqui.","Bloco 1 do vídeo, Shorts 1 e 2",""],
-[12,0,12,15,"Entrar e correr para a Crunchyroll","O Thunder lotou, então o Ultimato saiu do plano. Entre pela Rua 1.","5 s do pavilhão abrindo","1"],
-[12,15,13,45,"Crunchyroll: dublagem primeiro","Estúdio de Dublagem, depois Black Clover, Witch Hat Atelier e a katana de Kagurabachi. Junte tokens e troque por brindes.","Bloco Crunchyroll, Shorts 3 a 6","2L"],
-[13,45,14,30,"One Piece Grand Showcase (17)","Os 3 Luffys gigantes e o percurso","Bloco One Piece, Short 7","3L"],
-[14,30,15,15,"Comer + Artists' Valley","Água, power bank, mesas de mangá","Bloco Artists' Valley",""],
-[15,15,16,0,"Brindes: Mentos (37) + Pokémon (39)","Fresh Dive em dupla. Se a fila estiver enorme, pule.","",""],
-[16,0,16,45,"Games + Harry Potter","Capcom, Red Bull (escape room de Resident Evil, Street Fighter 6), Nintendo (Switch 2). Planos gerais de Hogwarts e do Prime Video.","Bloco \"mostrando tudo\", Short 8","4R"],
-[16,50,18,0,"Universe: Banzai JBC (17h)","Chegue às 16h50 e fique até o show","Bloco mangá","5L"],
-[18,0,19,0,"Torneio Cosplay Universe","Eliminatória de quinta","Bloco Cosplay, Short 10","5L"],
-[19,0,20,0,"Show Banda Miura JAM","Seu show","Trechos curtos (se puder)","5L"],
-[20,0,21,0,"Fechamento + resposta do RDJ","Lojas, brindes, notícias do painel do Thunder","Blocos finais",""]];
+[9,0,12,0,"Fila de entrada","Crie a conta Nintendo, salve o post da Blind Box, agende a Warner.","Fila na traseira, credencial",""],
+[12,0,12,10,"Portão 2 ou 3 → Crunchyroll","Entre pela direita. A Crunchyroll fica colada no Harry Potter.","5 s do pavilhão abrindo","55"],
+[12,10,13,30,"Crunchyroll (55)","Agende pelo QR code. Cada atividade dá 1 ficha; 2 fichas = garra.","Bloco Crunchyroll, Short da dublagem","55"],
+[13,30,14,15,"Lado dos estúdios","Nintendo 38 (mochila), Prime 53, Topps 87, Warner 60","Planos gerais","38"],
+[14,15,15,0,"Centro + comer","Capcom 22, Marvel Store 78, Fanta 28 (copo LED), praça de alimentação","Games, fila do Thunder","22"],
+[15,0,15,45,"Caça aos brindes","15h Blind Box 86 (10 primeiros), Mentos 37, Seara 46","Brindes na mão","86"],
+[15,45,16,50,"Lado do anime","JBC 73 (16h), Pokémon GO 39, Dan da Dan 26, Free Fire 56, One Piece 17","Bloco anime e One Piece","26"],
+[16,50,18,0,"Universe: Banzai JBC (17h)","Chegue cedo e fique até o show","Bloco mangá",""],
+[18,0,19,0,"Torneio Cosplay Universe","Eliminatória de quinta","Short do cosplay",""],
+[19,0,20,0,"Show Banda Miura JAM","Seu show","Trechos curtos (se puder)",""],
+[20,0,21,0,"Roleta JBC (20h) + fechamento","Confirme o horário do transfer (21h ou 23h)","Blocos finais",""]];
 const p=n=>String(n).padStart(2,"0");
 const m=(h,mi)=>h*60+mi;
 function tl(){const d=new Date(),now=m(d.getHours(),d.getMinutes()),today=d.getDate()===3&&d.getMonth()===11;let cur=-1;
 document.getElementById("tl").innerHTML=T.map((r,i)=>{const s=m(r[0],r[1]),e=m(r[2],r[3]);let c="";if(today){if(now>=e)c="done";else if(now>=s){c="on";cur=i}}
-const pin=r[7]?`<span class="pin">${r[7][0]}</span>`:"",side=r[7].endsWith("L")?'<span class="tag L">esquerda</span>':r[7].endsWith("R")?'<span class="tag R">direita</span>':"";
+const pin=r[7]?`<span class="pin">${r[7]}</span>`:"",side="";
 return `<li class="${c}"><span class="h">${r[0]}h${r[1]?p(r[1]):""}</span><div><div class="w">${pin}${r[4]}${side}</div><div class="g">${r[5]}</div>${r[6]?`<div class="g">🎥 ${r[6]}</div>`:""}</div></li>`}).join("");
 const box=document.getElementById("now");
 if(!today){box.innerHTML="<small>Fora do dia do evento</small><b>Plano da quinta, 03/12</b>";return}
