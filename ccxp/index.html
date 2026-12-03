@@ -25,6 +25,10 @@ nav a{flex:none;color:var(--ink);text-decoration:none;font-weight:600;font-size:
 .map{background:#101c3d;border:1px solid var(--line);border-radius:18px;padding:6px;margin-top:6px}
 .map svg{width:100%;height:auto;display:block}
 .mapbox{overflow:auto;max-height:78vh;-webkit-overflow-scrolling:touch}#mapin{width:100%}
+.st{cursor:pointer}.st:hover circle,.st.sel circle{stroke:#fff;stroke-width:3}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:20;background:#16234a;border-top:3px solid var(--route);padding:14px 16px calc(16px + env(safe-area-inset-bottom));box-shadow:0 -8px 30px #0008;transform:translateY(110%);transition:transform .2s}
+.sheet.on{transform:none}.sheet h3{margin:0 0 4px;font:400 26px Bangers,sans-serif;color:var(--hi)}.sheet p{margin:4px 0;font-size:15px}.sheet .x{position:absolute;right:10px;top:8px;min-width:44px;min-height:44px;border:0;background:none;color:var(--ink);font-size:24px}
+.ord{pointer-events:none}
 .zoom{display:flex;gap:6px;margin:8px 0}.zoom button{flex:1;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 14px Overpass,sans-serif}
 .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute);margin-top:8px}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
@@ -58,7 +62,7 @@ footer{color:var(--mute);font-size:13px;text-align:center;padding:30px 16px 50px
 
 <section class="band" id="mapa">
 <h2>Planta do pavilhão: todos os estandes</h2>
-<p class="sub">Desenhada com as posições do guia Jovvi TCG, feito a partir do mapa oficial. O mapa está em pé: <b>você entra embaixo, pelos Portões 2 ou 3, e vai subindo</b>. Rosa = sua rota · borda amarela = tem brinde · azul = anime.</p>
+<p class="sub">Desenhada com as posições do guia Jovvi TCG, feito a partir do mapa oficial. O mapa está em pé: <b>você entra embaixo, pelos Portões 2 ou 3, e vai subindo</b>. Rosa = sua rota (bolinha amarela = ordem da parada) · borda amarela = tem brinde · azul = anime. <b>Toque em qualquer estande</b> para ver o brinde e como ganhar.</p>
 <div class="zoom"><button data-z="1">Inteiro</button><button data-z="1.6">Zoom 1,6×</button><button data-z="2.3">Zoom 2,3×</button></div>
 <div class="map mapbox" id="mapbox"><div id="mapin"><svg id="bigmap" viewBox="0 0 466 1888"  role="img" aria-label="Planta do pavilhão com todos os estandes">
 <rect x="20" y="40" width="426" height="1818" rx="14" fill="#14204a" stroke="#3a4c8a" stroke-width="2"/>
@@ -261,6 +265,7 @@ footer{color:var(--mute);font-size:13px;text-align:center;padding:30px 16px 50px
 <li>Transfer: um guia diz que vai até 21h, outro até 23h. Confirmar antes de ir embora.</li>
 </ul>
 </section>
+<div class="sheet" id="sheet" role="dialog" aria-live="polite"><button class="x" id="shx" aria-label="Fechar">×</button><h3 id="sht"></h3><p id="shb"></p><p id="shc" style="color:var(--mute)"></p><p id="shq" style="color:#7fc4ff;font-size:13px"></p></div>
 <footer>Programação sujeita a alterações: o app oficial manda. Feito a partir do Plano v3 e do roteiro do vídeo longo no seu Drive.</footer>
 
 <script>{
@@ -309,5 +314,49 @@ function rb(){const el=document.getElementById("blocks");el.innerHTML=B.map((b,i
 const k=Object.values(st).filter(Boolean).length;document.getElementById("bar").style.width=(k/B.length*100)+"%";document.getElementById("cnt").textContent=k+" de "+B.length+" blocos gravados"}
 rb();
 document.getElementById("blocks").addEventListener("change",e=>{const i=e.target.dataset.i;if(i==null)return;st[i]=e.target.checked;try{localStorage.setItem("ccxp-b",JSON.stringify(st))}catch(x){}rb()});
-}</script>
+}
+{const I=[
+["58","Paramount+","B–A · Epic/Rua 2","Brindes no Avatar (arremesso de repolhos)","Escaneie o QR code do estande na abertura.","G",""],
+["60","Warner","B–A · Rua 4/Epic","Crachá de agente Monarch (Godzilla e Kong)","Agende horário ou entre na fila por ordem de chegada.","G",""],
+["55","Crunchyroll","C–B · Epic/Rua 2","Garra (tote, pins, pôster, mangá) ou troca de ficha por pin, tote ou sticker","Agende as atividades pelo QR code. Cada atividade dá 1 ficha; 2 fichas = 1 jogada na garra.","G","prioridade"],
+["38","Nintendo","C–B · Rua 4/Epic","Mochila-saco de Switch Sports; jogando: viseira, chapéu de Mario, adesivos","Conta Nintendo criada e QR pronto no celular. 1 por conta.","G","prioridade"],
+["53","Prime Video","D–C · Rua 4/Epic","Pin, pôster, botton, adesivo; baralho para a dupla vencedora do Rolou!","Fila por ordem de chegada. Voltron: todo mundo ganha.","G",""],
+["21","BB | Visa","D–C · Epic/Rua 2","Pelúcia do Caramelo","Gastou R$ 800 na CCXP com cartão BB Visa? Leve os comprovantes.","C",""],
+["87","Topps","E–D · Rua 4/Epic","Cards promocionais (30 mil nos 4 dias)","Passe cedo: acaba.","G",""],
+["78","Marvel Store","E–D · Rua 4/Epic","Pôsteres exclusivos da Marvel","Comprando produtos Disney nos parceiros. Pergunte a regra em cada estande.","C",""],
+["32","Iron Studios","F–E · Epic/Rua 2","Workshop de model kit Bandai; Fortnite: 1º do dia leva notebook","Senha do workshop das 11h às 13h (turmas 14h, 16h, 18h, 20h).","G",""],
+["28","Fanta","G–F · Rua 4 (praça de alimentação)","Copo com LED","Escape game da fábrica assombrada, em grupo.","G",""],
+["29","Funko","G–F · Rua 4/Epic","Adesivos, botton e pin (2 ou mais: tote bag)","Comprando um Event Edition: Chopper, Vivi, Anya, Beerus e outros.","C",""],
+["37","Mentos","G–F · Epic/Rua 2","Brinde garantido","Fila por ordem de chegada. Fresh Dive em dupla: os dois ganham.","G","prioridade"],
+["80","Panini","H–G · Epic/Rua 2","Ímã surpresa","Comprando 2 mangás participantes (com 40% de desconto).","C",""],
+["69","Hasbro","H–G · Rua 4/Epic","Deck de Magic: The Gathering","Aula de Magic quinta às 14h15. Senha sai 15 min antes.","G","14h15"],
+["46","Seara","I–H · Epic/Rua 2","Você vira uma carta de TCG (digital)","Fila no totem.","G",""],
+["51","TuzzyCards","Rua 4/Epic","Carta promo de Lorcana","Passe no estande.","G",""],
+["73","JBC","K–J · Rua 4/Epic","Brindes no Quiz (13h), na Caixa do Stephen King (16h) e na Roleta do Zodíaco (20h)","Esteja no estande no horário. Ecobag de Mujina comprando a partir de R$ 250.","G","13h · 16h · 20h"],
+["39","Pokémon GO","K–J · Rua 4/Epic","Jogada na garra (pôster de 10 anos)","Pegue senha no estande (horários fixos) e complete as atividades.","G","prioridade"],
+["71","Hello Kitty","K–J · Epic/Rua 2","2 tirinhas de foto retrô","Senhas na abertura (sessões até 14h30) e a partir das 15h.","G",""],
+["23","CCG","K–J · Epic/Rua 2","Carta promo do Naruto Card Game","Obrigatório: app Bandai TCG+ com conta. Tickets saem de manhã.","G",""],
+["26","Dan da Dan","L–K · Rua 4/Epic (esquina da Rua K com a Epic)","Pin, sacola ou chaveiro","Máquina de garra ou de soco. Fila por ordem de chegada.","G","prioridade"],
+["86","The Blind Box","L–K · Epic/Rua 2","Brinde surpresa","Os 10 primeiros que mostrarem o post, quinta a partir das 15h.","G","15h"],
+["62","Big Head","L–K · Rua 2/Rua 1","Card de Harry Potter em versão patinho","Siga @lojabighead e passe no estande.","G",""],
+["56","Free Fire","M–L · Rua 4/Epic","Photocard + token (chaveiro, cordão, adesivos, bolsa, mini ventilador)","Foto na cápsula. Fila por ordem de chegada.","G","prioridade"],
+["43","Red Bull","N–M · Epic/Rua 2","Cordão ou copo comprando latas; campeonatos","Kumite de Street Fighter 6 às 13h30; Desafio Controle Total às 15h.","C",""],
+["AV","Artists' Valley","—","Pôster A3 grátis nas sessões de autógrafo; ecobag da Gincana do Carimbo","Gincana: compre a partir de R$ 20 nas mesas B11-12, B13, B23, B34, K35 e K36.","C",""],
+["G","Guilda CCXP","Magic Market, ao lado da Dimensão RPG","Fita exclusiva","Missão de quinta às 16h, filmes e séries (80 primeiros).","G","16h"]];const ORD=[55, 57, 38, 53, 87, 60, 22, 78, 28, 86, 37, 46, 73, 39, 26, 56];
+const M={};I.forEach(b=>{M[b[0]]=b});
+const svg=document.getElementById("bigmap");
+ORD.forEach((n,i)=>{const g=svg.querySelector('.st[data-n="'+n+'"]');if(!g)return;const c=g.querySelector("circle");const x=+c.getAttribute("cx"),y=+c.getAttribute("cy");
+g.insertAdjacentHTML("beforeend",`<g class="ord"><circle cx="${x-11}" cy="${y-11}" r="8" fill="#ffd23f" stroke="#0d1630" stroke-width="1.5"/><text x="${x-11}" y="${y-8}" font-size="9" font-weight="800" fill="#0d1630" text-anchor="middle">${i+1}</text></g>`)});
+const pts=ORD.map(n=>svg.querySelector('.st[data-n="'+n+'"] circle')).filter(Boolean).map(c=>c.getAttribute("cx")+","+c.getAttribute("cy")).join(" ");
+svg.querySelector("rect").insertAdjacentHTML("afterend",`<polyline points="${pts}" fill="none" stroke="#ff2e88" stroke-width="3" stroke-dasharray="6 6" opacity=".55" class="dash"/>`);
+const sh=document.getElementById("sheet");
+svg.addEventListener("click",e=>{const g=e.target.closest(".st");if(!g)return;svg.querySelectorAll(".st.sel").forEach(x=>x.classList.remove("sel"));g.classList.add("sel");
+const n=g.dataset.n,nm=g.querySelectorAll("text")[1].textContent,b=M[n],o=ORD.indexOf(+n);
+document.getElementById("sht").textContent=n+" · "+(b?b[1]:nm);
+document.getElementById("shb").textContent=b?"🎁 "+b[3]+(b[5]=="C"?" (na compra)":" (grátis)")+(b[6]?" · "+b[6]:""):"Sem brinde listado no guia.";
+document.getElementById("shc").textContent=b?b[4]:"";
+document.getElementById("shq").textContent=(b&&b[2]!=="—"?"Quadra "+b[2]+". ":"")+(o>=0?"Parada "+(o+1)+" da sua rota.":"");
+sh.classList.add("on")});
+document.getElementById("shx").addEventListener("click",()=>sh.classList.remove("on"));}
+</script>
 </body></html>
