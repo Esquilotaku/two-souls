@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Missões CCXP</title>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;700&family=Overpass:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a janela do Sistema falando com o Caçador, seca e épica
+   IDEA: telas holográficas azuis de um jogo de caçador que sobe de rank
+   PICTURE: o painel de status com nível, rank e barra de XP brilhando
+   COLOUR and TYPE: preto-azulado, azul elétrico, roxo de rank alto, dourado de recompensa; Rajdhani + Overpass
+   LAYOUT: status no topo fixo, missão diária, missões por horário, missões secundárias */
+:root{color-scheme:dark;--bg:#05070f;--win:#0a1430;--edge:#2fa8ff;--glow:#2fa8ff66;--ink:#e8f3ff;--mute:#8fa6c8;--gold:#ffcf4a;--pur:#a46bff;--ok:#38e0a0}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(circle at 50% -10%,#0e2560 0,#05070f 55%) fixed;color:var(--ink);font:16px/1.45 Overpass,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.r{font-family:Rajdhani,sans-serif;font-weight:700;letter-spacing:.5px;margin:0}
+.wrap{max-width:720px;margin:auto;padding:12px 14px 60px}
+.status{position:sticky;top:0;z-index:5;background:#05070fee;backdrop-filter:blur(6px);padding:10px 14px;border-bottom:1px solid var(--edge);box-shadow:0 0 18px var(--glow)}
+.st{display:flex;align-items:center;gap:12px;max-width:720px;margin:auto}
+.rank{width:52px;height:52px;border:2px solid var(--edge);border-radius:10px;display:grid;place-items:center;font:700 30px Rajdhani,sans-serif;box-shadow:0 0 14px var(--glow) inset,0 0 12px var(--glow)}
+.lv{font:700 22px Rajdhani,sans-serif}.lv small{color:var(--mute);font-size:14px;font-weight:500}
+.bar{height:10px;border:1px solid var(--edge);border-radius:99px;overflow:hidden;margin-top:4px}.bar div{height:100%;width:0;background:linear-gradient(90deg,#2fa8ff,#a46bff);box-shadow:0 0 10px var(--glow);transition:width .4s}
+.xp{font-size:13px;color:var(--mute)}
+.win{border:1px solid var(--edge);background:linear-gradient(180deg,#0c1a40cc,#070d22cc);border-radius:10px;margin:16px 0;box-shadow:0 0 16px var(--glow);overflow:hidden}
+.win>header{padding:10px 14px;border-bottom:1px solid #2fa8ff55;display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.win h2{font-size:22px;color:#cfe8ff;text-shadow:0 0 8px var(--glow)}
+.win .meta{font-size:13px;color:var(--gold);white-space:nowrap}
+.win.now{border-color:var(--gold);box-shadow:0 0 22px #ffcf4a66}
+.win.now h2::before{content:"▶ ";color:var(--gold)}
+.win.clear{opacity:.55}.win.clear .meta::after{content:" · CONCLUÍDA";color:var(--ok)}
+.desc{padding:8px 14px 0;color:var(--mute);font-size:14px;margin:0}
+.q{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 14px;border-top:1px solid #2fa8ff22;cursor:pointer}
+.q input{appearance:none;width:26px;height:26px;border:2px solid var(--edge);border-radius:6px;margin:0;display:grid;place-items:center;cursor:pointer}
+.q input:checked{background:var(--edge);box-shadow:0 0 10px var(--glow)}.q input:checked::after{content:"✓";color:#05070f;font-weight:800}
+.q input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.q .t{font-size:15px}.q.done .t{text-decoration:line-through;color:var(--mute)}
+.q .x{font:700 14px Rajdhani,sans-serif;color:var(--gold);white-space:nowrap}
+.q.boss .t::before{content:"BOSS · ";color:#ff5a7a;font-weight:700}
+.intro{border:1px solid var(--edge);border-radius:10px;padding:14px;margin-top:14px;background:#0a1430aa;box-shadow:0 0 14px var(--glow)}
+.intro h1{font-size:30px;line-height:1.05;text-shadow:0 0 10px var(--glow)}
+.intro p{margin:6px 0 0;color:var(--mute);font-size:14px}
+.toast{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%) scale(.9);opacity:0;pointer-events:none;border:2px solid var(--gold);background:#0a1430f2;padding:18px 26px;border-radius:12px;text-align:center;box-shadow:0 0 30px #ffcf4a88;z-index:9;transition:.25s}
+.toast.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.toast b{display:block;font:700 34px Rajdhani,sans-serif;color:var(--gold)}
+.reset{background:none;border:1px solid #2fa8ff66;color:var(--mute);border-radius:8px;padding:10px 14px;font:14px Overpass,sans-serif;min-height:44px}
+a{color:var(--edge)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<div class="status"><div class="st"><div class="rank" id="rk">E</div><div style="flex:1"><div class="lv" id="lv">Nível 1 <small>Caçador de anime</small></div><div class="bar"><div id="bar"></div></div><div class="xp" id="xp">0 XP</div></div></div></div>
+<div class="wrap">
+<div class="intro"><h1>[SISTEMA] Você foi escolhido para a CCXP.</h1>
+<p>Quinta, 03/12. Complete as missões para subir de nível. A missão do horário atual brilha em dourado. O progresso fica salvo neste celular.</p>
+<p>Mapa e números dos estandes: <a href="https://claude.ai/artifact/D9RCVURiTC23K4qYZ2b2RG">página da rota</a></p></div>
+<div id="list"></div>
+<p style="text-align:center"><button class="reset" id="reset">Zerar progresso</button></p>
+</div>
+<div class="toast" id="toast"><b>LEVEL UP!</b><span id="tt"></span></div>
+<script>{
+const Q=[
+{id:"d",t:"Missão diária: sobreviver ao evento",m:"o dia todo",d:"Penalidade por falhar: dor nas pernas e celular sem bateria.",s:null,e:null,k:[
+["Beber água (1ª garrafa)",10],["Beber água (2ª garrafa)",10],["Trocar para o power bank antes dos 40%",15],["Comer algo de verdade",15],["Pedir permissão antes de filmar alguém",10],["Backup das gravações no fim do dia",30]]},
+{id:"f",t:"Missão 0: a fila do portão",m:"até 12h",d:"Gravar o começo do vídeo enquanto espera.",s:[9,0],e:[12,0],k:[
+["Gancho: \"Thunder lotou, eu sou do anime, no final conto se o RDJ apareceu\"",40],["Entrevistar 3 pessoas na fila (15 s cada)",30],["Deixar uma pergunta aberta para o final",15],["Mostrar a credencial de One Piece (arco de Elbaph)",20],["Short de dicas da fila",25]]},
+{id:"p",t:"Missão 1: abrir o portão",m:"12h00 · nº 2 → 55",d:"Entrar pela Rua 1 e correr para a Crunchyroll.",s:[12,0],e:[12,15],k:[
+["Gravar 5 s do pavilhão abrindo",15],["Plano geral de Hogwarts (57) no caminho",20],["Chegar na Crunchyroll (55)",20]]},
+{id:"c",t:"Missão 2: masmorra Crunchyroll",m:"12h15 · nº 55",d:"A masmorra mais forte do dia. A dublagem é o chefe: faça primeiro.",s:[12,15],e:[13,45],k:[
+["Derrotar o Estúdio de Dublagem (gravar você dublando)",80,1],["Batalha de grimórios de Black Clover",30],["Desenhar um feitiço no ateliê de Witch Hat Atelier",30],["Foto com a katana de 4 m de Kagurabachi",25],["Juntar os tokens",15],["Trocar tokens por brinde (chapéu, pin, tote ou sticker)",30],["Gravar o bloco Crunchyroll (5-8 s em cada ativação)",40],["Short da dublagem",25]]},
+{id:"o",t:"Missão 3: os três Luffys",m:"13h45 · nº 17",d:"One Piece Grand Showcase.",s:[13,45],e:[14,30],k:[
+["Filmar os 3 Luffys de baixo para cima e de longe",30],["Fazer o percurso interativo",20],["Gravar sua reação",20],["Short do One Piece",25]]},
+{id:"a",t:"Missão 4: zona segura",m:"14h30 · Rua 4",d:"Recuperar HP e MP.",s:[14,30],e:[15,15],k:[
+["Comer na praça de alimentação",15],["Carregar o celular",10],["Artists' Valley: filmar mesas com permissão",25],["Comprar algo de um artista",20]]},
+{id:"b",t:"Missão 5: caça aos itens",m:"15h15 · nº 37 e 39",d:"Brindes. Se a fila estiver enorme, pule: o Sistema não pune.",s:[15,15],e:[16,0],k:[
+["Mentos: Fresh Dive (forme uma dupla na fila)",25],["Mentos: Reflex (pegar o vídeo pelo QR code)",25],["Mentos: Potinho",20],["Pokémon (39/59): adesivo do mural",25]]},
+{id:"g",t:"Missão 6: arena dos jogos",m:"16h00 · nº 22, 43, 38",d:"Bloco \"mostrando tudo\".",s:[16,0],e:[16,45],k:[
+["Capcom (22): jogar ou filmar uma demo",25],["Red Bull (43): escape room de Resident Evil ou Street Fighter 6",25],["Nintendo (38): Switch 2",20],["Plano de Dan da Dan (26)",20],["Filmar a fila do Thunder para o bloco Marvel",20],["Short dos games",25]]},
+{id:"u",t:"Missão 7: raid no Palco Universe",m:"16h50 · nº 13",d:"Chegue cedo e não saia até o show.",s:[16,50],e:[20,0],k:[
+["Garantir lugar até 16h50",20],["Banzai JBC às 17h (bloco mangá)",30],["Cosplay às 18h: 3 cosplays de anime com permissão",30],["Short do cosplay",25],["Show da Banda Miura JAM às 19h",80,1]]},
+{id:"z",t:"Missão final: o veredito",m:"20h00",d:"Fechar o vídeo.",s:[20,0],e:[21,0],k:[
+["Descobrir se o RDJ apareceu (fonte oficial)",30],["Gravar o bloco do RDJ e responder a pergunta da fila",40],["Gravar o fechamento: sacola, gastos, melhor e pior",40,1],["Pegar o transfer (até 23h)",15]]}];
+const RK=[[0,"E"],[200,"D"],[450,"C"],[700,"B"],[950,"A"],[1200,"S"]];
+let st={};try{st=JSON.parse(localStorage.getItem("ccxp-q")||"{}")}catch(e){}
+const total=Q.reduce((a,q)=>a+q.k.reduce((b,k)=>b+k[1],0),0);
+const lvOf=x=>1+Math.floor(x/100);
+const rkOf=x=>RK.filter(r=>x>=r[0]).pop()[1];
+const xpNow=()=>Q.reduce((a,q)=>a+q.k.reduce((b,k,i)=>b+(st[q.id+i]?k[1]:0),0),0);
+const mm=(h,m)=>h*60+m;
+function render(){const d=new Date(),n=mm(d.getHours(),d.getMinutes()),today=d.getDate()===3&&d.getMonth()===11;
+document.getElementById("list").innerHTML=Q.map(q=>{const done=q.k.every((k,i)=>st[q.id+i]);const now=today&&q.s&&n>=mm(...q.s)&&n<mm(...q.e);
+return `<section class="win${now?" now":""}${done?" clear":""}"><header><h2>${q.t}</h2><span class="meta">${q.m}</span></header><p class="desc">${q.d}</p>${q.k.map((k,i)=>`<label class="q${st[q.id+i]?" done":""}${k[2]?" boss":""}"><input type="checkbox" data-k="${q.id+i}"${st[q.id+i]?" checked":""}><span class="t">${k[0]}</span><span class="x">+${k[1]} XP</span></label>`).join("")}</section>`}).join("");
+const x=xpNow();document.getElementById("xp").textContent=x+" de "+total+" XP · "+Math.round(x/total*100)+"% do dia";
+document.getElementById("bar").style.width=(x%100)+"%";
+document.getElementById("lv").innerHTML="Nível "+lvOf(x)+" <small>Rank "+rkOf(x)+" · Caçador de anime</small>";
+document.getElementById("rk").textContent=rkOf(x);}
+function toast(msg){const t=document.getElementById("toast");document.getElementById("tt").textContent=msg;t.classList.add("on");setTimeout(()=>t.classList.remove("on"),1600)}
+render();setInterval(render,60000);
+document.getElementById("list").addEventListener("change",e=>{const k=e.target.dataset.k;if(!k)return;const before=xpNow();st[k]=e.target.checked;try{localStorage.setItem("ccxp-q",JSON.stringify(st))}catch(x){}const after=xpNow();render();
+if(rkOf(after)!==rkOf(before)&&after>before)toast("Novo rank: "+rkOf(after));else if(lvOf(after)>lvOf(before))toast("Nível "+lvOf(after))});
+document.getElementById("reset").addEventListener("click",()=>{const b=document.getElementById("reset");if(b.dataset.c){st={};try{localStorage.removeItem("ccxp-q")}catch(x){}b.textContent="Zerar progresso";delete b.dataset.c;render()}else{b.dataset.c=1;b.textContent="Toque de novo para confirmar"}});
+}</script>
+</body></html>
